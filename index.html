@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Front Row: a live home feed ranking playground</title>
+  <meta name="description" content="Rank a live streaming home feed for a sample viewer, change the rules, and watch it reorder minute by minute.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">▤</span>
+      <div>
+        <h1>Front Row</h1>
+        <p class="tagline">Which live stream should this viewer see first? Change the rules and find out.</p>
+      </div>
+    </div>
+    <p class="inspired">Inspired by problems in live streaming discovery. All data is made up.</p>
+  </header>
+
+  <main class="layout">
+    <aside class="controls" aria-label="Controls">
+      <section class="panel">
+        <h2>Viewer</h2>
+        <label for="viewer-select" class="visually-hidden">Sample viewer</label>
+        <select id="viewer-select"></select>
+        <p id="viewer-summary" class="hint"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Scoring weights</h2>
+        <p class="hint">Points a stream can earn from each signal.</p>
+        <label class="slider">
+          <span>Followed channel</span><output id="out-followed"></output>
+          <input type="range" min="0" max="50" step="5" data-weight="followed">
+        </label>
+        <label class="slider">
+          <span>Favorite category</span><output id="out-category"></output>
+          <input type="range" min="0" max="50" step="5" data-weight="category">
+        </label>
+        <label class="slider">
+          <span>Audience size</span><output id="out-audience"></output>
+          <input type="range" min="0" max="50" step="5" data-weight="audience">
+        </label>
+        <label class="slider">
+          <span>Freshness</span><output id="out-freshness"></output>
+          <input type="range" min="0" max="50" step="5" data-weight="freshness">
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>Feed rules</h2>
+        <p class="hint">Run after scoring, one slot at a time.</p>
+        <label class="toggle">
+          <input type="checkbox" data-rule="categorySpread">
+          <span>Category spread: at most 2 of a category in any 5 slots</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" data-rule="smallCreatorSlot">
+          <span>Small creator slot: one stream under 100 viewers by slot 4</span>
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>Live clock</h2>
+        <p id="clock-minute" class="clock-minute" aria-live="polite"></p>
+        <div class="buttons">
+          <button id="tick-button" type="button">Tick +1 min</button>
+          <button id="play-button" type="button" aria-pressed="false">Auto-play</button>
+          <button id="reset-button" type="button" class="secondary">Reset</button>
+        </div>
+        <ul id="event-log" class="event-log"></ul>
+      </section>
+    </aside>
+
+    <section class="feed" aria-labelledby="feed-title">
+      <div class="feed-header">
+        <h2 id="feed-title">Home feed</h2>
+        <p id="feed-summary" class="hint"></p>
+      </div>
+      <ol id="feed-list" class="feed-list"></ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="https://github.com/ssikder2/live-home-feed-ranker">Built by Shams Sikder with Claude Code</a>
+  </footer>
+</body>
+</html>
